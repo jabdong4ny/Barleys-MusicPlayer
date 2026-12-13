@@ -15,7 +15,7 @@ import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionResult
 import androidx.media3.session.SessionToken
 import com.barley.musicplayer.data.model.Track
-import com.barley.musicplayer.data.youtube.YoutubeExtractorService
+import com.barley.musicplayer.data.stream.StreamResolver
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -40,7 +40,7 @@ import javax.inject.Singleton
 @Singleton
 class PlayerController @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val youtubeExtractorService: YoutubeExtractorService,
+    private val streamResolver: StreamResolver,
 ) {
     private var controller: MediaController? = null
 
@@ -233,7 +233,7 @@ class PlayerController @Inject constructor(
         if (videoId == null) return
         descriptionJob = scope.launch {
             val description = try {
-                youtubeExtractorService.fetchDescription(videoId)
+                streamResolver.fetchDescription(videoId)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

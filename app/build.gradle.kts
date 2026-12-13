@@ -69,6 +69,10 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        // 단위 테스트에서 android.util.Log 등 Android 스텁 호출이 예외 대신 기본값을 돌려주게 한다.
+        unitTests.isReturnDefaultValues = true
+    }
     packaging {
         resources {
             excludes += "META-INF/DEPENDENCIES"
