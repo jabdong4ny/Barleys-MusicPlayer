@@ -1,5 +1,6 @@
 package com.barley.musicplayer.di
 
+import com.barley.musicplayer.data.stream.AndroidKidsStreamSource
 import com.barley.musicplayer.data.stream.NewPipeStreamSource
 import com.barley.musicplayer.data.stream.StreamResolver
 import dagger.Module
@@ -20,9 +21,12 @@ object StreamModule {
     @Singleton
     fun provideStreamResolver(
         newPipe: NewPipeStreamSource,
+        androidKids: AndroidKidsStreamSource,
     ): StreamResolver = StreamResolver(
         listOf(
             newPipe,
+            // 아동용 영상처럼 NewPipeExtractor가 오디오 스트림을 못 받는 경우의 대체 방식
+            androidKids,
         ),
     )
 }
